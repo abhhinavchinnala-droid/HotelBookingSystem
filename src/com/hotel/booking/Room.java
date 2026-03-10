@@ -1,20 +1,20 @@
 package com.hotel.booking;
 
-public class Room {
+public abstract class Room {
 
-    private int roomNumber;
-    private boolean booked;
+    protected String roomType;
+    protected int beds;
+    protected double price;
 
-    public Room(int roomNumber) {
-        this.roomNumber = roomNumber;
-        this.booked = false;
+    public Room(String roomType, int beds, double price) {
+        this.roomType = roomType;
+        this.beds = beds;
+        this.price = price;
     }
 
-    public boolean isBooked() {
-        return booked;
-    }
-
-    public void setBooked(boolean booked) {
-        this.booked = booked;
+    public void displayRoomDetails() {
+        System.out.println("Room Type: " + roomType);
+        System.out.println("Beds: " + beds);
+        System.out.println("Price: $" + price);
     }
 }
