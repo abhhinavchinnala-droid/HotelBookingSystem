@@ -1,5 +1,8 @@
 package com.hotel.booking;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Main {
 
     public static void main(String[] args) {
@@ -9,21 +12,19 @@ public class Main {
         Room doubleRoom = new DoubleRoom();
         Room suite = new SuiteRoom();
 
-        // Inventory initialization
+        // Inventory
         RoomInventory inventory = new RoomInventory();
 
-        System.out.println("Room Details:\n");
+        // Store room domain objects
+        List<Room> rooms = new ArrayList<>();
+        rooms.add(single);
+        rooms.add(doubleRoom);
+        rooms.add(suite);
 
-        single.displayRoomDetails();
-        System.out.println("Available: " + inventory.getAvailability("Single Room") + "\n");
+        // Search service
+        SearchService searchService = new SearchService(inventory);
 
-        doubleRoom.displayRoomDetails();
-        System.out.println("Available: " + inventory.getAvailability("Double Room") + "\n");
-
-        suite.displayRoomDetails();
-        System.out.println("Available: " + inventory.getAvailability("Suite Room") + "\n");
-
-        // Show entire inventory
-        inventory.displayInventory();
+        // Guest searches for rooms
+        searchService.searchAvailableRooms(rooms);
     }
 }

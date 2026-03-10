@@ -18,3 +18,6 @@ public abstract class Room {
         System.out.println("Price: $" + price);
     }
 }
+public String getRoomType() {
+    return roomType;
+}
