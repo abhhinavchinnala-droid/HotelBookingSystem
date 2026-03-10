@@ -9,20 +9,21 @@ public class Main {
         Room doubleRoom = new DoubleRoom();
         Room suite = new SuiteRoom();
 
-        // Availability variables
-        int singleAvailability = 5;
-        int doubleAvailability = 3;
-        int suiteAvailability = 2;
+        // Inventory initialization
+        RoomInventory inventory = new RoomInventory();
 
-        System.out.println("Hotel Room Availability\n");
+        System.out.println("Room Details:\n");
 
         single.displayRoomDetails();
-        System.out.println("Available: " + singleAvailability + "\n");
+        System.out.println("Available: " + inventory.getAvailability("Single Room") + "\n");
 
         doubleRoom.displayRoomDetails();
-        System.out.println("Available: " + doubleAvailability + "\n");
+        System.out.println("Available: " + inventory.getAvailability("Double Room") + "\n");
 
         suite.displayRoomDetails();
-        System.out.println("Available: " + suiteAvailability);
+        System.out.println("Available: " + inventory.getAvailability("Suite Room") + "\n");
+
+        // Show entire inventory
+        inventory.displayInventory();
     }
 }
