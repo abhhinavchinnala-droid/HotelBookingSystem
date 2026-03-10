@@ -1,30 +1,22 @@
 package com.hotel.booking;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class Main {
 
     public static void main(String[] args) {
 
-        // Room objects
-        Room single = new SingleRoom();
-        Room doubleRoom = new DoubleRoom();
-        Room suite = new SuiteRoom();
+        BookingRequestQueue requestQueue = new BookingRequestQueue();
 
-        // Inventory
-        RoomInventory inventory = new RoomInventory();
+        // Guests submitting booking requests
+        Reservation r1 = new Reservation("Alice", "Single Room");
+        Reservation r2 = new Reservation("Bob", "Double Room");
+        Reservation r3 = new Reservation("Charlie", "Suite Room");
 
-        // Store room domain objects
-        List<Room> rooms = new ArrayList<>();
-        rooms.add(single);
-        rooms.add(doubleRoom);
-        rooms.add(suite);
+        // Add to queue (FIFO order)
+        requestQueue.addRequest(r1);
+        requestQueue.addRequest(r2);
+        requestQueue.addRequest(r3);
 
-        // Search service
-        SearchService searchService = new SearchService(inventory);
-
-        // Guest searches for rooms
-        searchService.searchAvailableRooms(rooms);
+        // Show queue
+        requestQueue.displayQueue();
     }
 }
